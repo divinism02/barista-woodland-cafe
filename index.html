@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>Barista: A Cozy Woodland Café</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/patrick-hand@5/index.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <canvas id="c" tabindex="0"></canvas>
+    <div id="bubbles"></div>
+    <div id="floaters"></div>
+
+    <div id="hud" class="hidden">
+      <div id="topbar">
+        <div class="stat"><span class="lbl">Day</span><b id="hDay">1</b></div>
+        <div class="stat timer">
+          <span class="lbl" id="hTimeLbl">Shift</span>
+          <div class="tbar"><i id="hTime"></i></div>
+        </div>
+        <div class="stat"><span class="lbl">Score</span><b id="hScore">0</b></div>
+        <div class="stat"><span class="lbl">Tips</span><b id="hCoins">$0</b></div>
+        <div class="stat combo" id="hComboBox"><span class="lbl">Combo</span><b id="hCombo">x1</b></div>
+        <div class="stat"><span class="lbl">Reputation</span><b id="hRep"></b></div>
+      </div>
+      <div id="ticket">
+        <div class="t-head">CURRENT TICKET</div>
+        <div id="tBody"></div>
+        <div class="t-cup" id="tCup"></div>
+      </div>
+      <div id="prompt">Welcome!</div>
+      <div id="meter" class="hidden">
+        <div id="meterLabel">Pull the shot</div>
+        <div id="meterBar">
+          <div id="meterFill"></div>
+          <div id="meterZone"></div>
+          <div id="meterPerfect"></div>
+          <div id="meterNeedle"></div>
+        </div>
+        <div id="meterFb"></div>
+        <button id="meterStop">STOP <kbd>Space</kbd></button>
+      </div>
+      <div id="actions"></div>
+    </div>
+    <div id="banner">
+      <div class="big" id="bannerBig"></div>
+      <div class="sub" id="bannerSub"></div>
+    </div>
+    <button id="btnMute" title="Mute / unmute (M)"></button>
+
+    <div id="scrStart" class="screen">
+      <div class="card">
+        <div class="logo">
+          <div class="steam"><span></span><span></span><span></span></div>
+          <span id="logoStart"></span>
+        </div>
+        <h1>Barista</h1>
+        <p class="tag">
+          A cozy little café at the edge of the woods. Pull shots, steam milk, and keep the forest folk
+          smiling.
+        </p>
+        <ul class="how">
+          <li>
+            <b>Click an order bubble</b> above a woodland guest to take their ticket. The oldest order is
+            picked for you automatically.
+          </li>
+          <li>
+            <b>Follow the recipe</b> with the buttons at the bottom, or the number keys. The
+            <b>glowing button</b> is always your next step.
+          </li>
+          <li>
+            <b>Timing bars:</b> press <b>STOP</b> (or Space) while the needle is in the green. Stop in the
+            dark green for a <b>perfect</b> step and bigger tips.
+          </li>
+          <li><b>Serve</b> before their patience runs out. Spend tips on upgrades between shifts.</li>
+        </ul>
+        <div class="setup">
+          <div>
+            <div class="pickttl">Your barista</div>
+            <div class="chars" id="charPick">
+              <button class="char" data-c="girl"></button><button class="char" data-c="boy"></button>
+            </div>
+          </div>
+          <div>
+            <div class="pickttl">Today's vibe</div>
+            <div class="vibe">
+              <input
+                id="vibeStart"
+                class="vibeIn"
+                maxlength="16"
+                placeholder="cozy vibes"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Today's vibe"
+              /><small>Goes on the chalk sign at your counter</small>
+            </div>
+          </div>
+        </div>
+        <div class="pickttl">Choose today's weather</div>
+        <div class="modes" id="modePick">
+          <button class="mode" data-m="sunny"></button><button class="mode" data-m="rainy"></button
+          ><button class="mode" data-m="winter"></button><button class="mode" data-m="night"></button>
+        </div>
+        <button class="big" id="btnStart">Open the Café</button>
+        <div class="hs" id="hsStart"></div>
+      </div>
+    </div>
+
+    <div id="scrSummary" class="screen hidden">
+      <div class="card wide">
+        <h2 id="sumTitle">Day 1 Complete</h2>
+        <div class="stats" id="sumStats"></div>
+        <h3>Shop Upgrades <span class="wallet" id="sumWallet"></span></h3>
+        <div class="upgrades" id="sumUpg"></div>
+        <div class="pickrow">
+          <div>
+            <div class="pickttl">Weather for tomorrow</div>
+            <div class="modes" id="modePick2">
+              <button class="mode" data-m="sunny"></button><button class="mode" data-m="rainy"></button
+              ><button class="mode" data-m="winter"></button><button class="mode" data-m="night"></button>
+            </div>
+          </div>
+          <div>
+            <div class="pickttl">Café colors</div>
+            <div class="paints" id="paintPick"></div>
+          </div>
+        </div>
+        <div class="vibe">
+          <label for="vibeNext">Tomorrow's vibe:</label
+          ><input
+            id="vibeNext"
+            class="vibeIn"
+            maxlength="16"
+            placeholder="cozy vibes"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="row">
+          <button class="ghost" id="btnRestart1">Restart from Day 1</button
+          ><button class="big" id="btnNext">Open Day 2</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="scrOver" class="screen hidden">
+      <div class="card">
+        <div class="logo" id="logoOver"></div>
+        <h2>Shop Closed</h2>
+        <p class="tag">Too many unhappy customers. Your reputation ran out.</p>
+        <div class="stats" id="overStats" style="grid-template-columns: repeat(2, 1fr)"></div>
+        <button class="big" id="btnRestart2">Try Again</button>
+        <div class="hs" id="hsOver"></div>
+      </div>
+    </div>
+
+    <!-- Game code. Order matters: each file uses the ones above it. -->
+    <script src="js/helpers.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/plants.js"></script>
+    <script src="js/scenery.js"></script>
+    <script src="js/sky.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/props.js"></script>
+    <script src="js/barista.js"></script>
+    <script src="js/critters.js"></script>
+    <script src="js/customer.js"></script>
+    <script src="js/bubbles.js"></script>
+    <script src="js/game-data.js"></script>
+    <script src="js/actions.js"></script>
+    <script src="js/meter.js"></script>
+    <script src="js/game-flow.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
